@@ -1,0 +1,5 @@
+I like to keep my WIP on a topic branch on the server, just in case my local machine goes down.  However, this means Gerrit already knows about a particular commit.  [The docs](https://web.archive.org/web/20190722175905/https://gerrit-review.googlesource.com/Documentation/error-no-new-changes.html), item  4, covers this situation:
+
+> if a commit was pushed directly to a branch (without going through code review) you cannot push this commit once again for code review
+
+To push for review in this situation, specify the `-i` flag to `git review`.  This will rewrite the Change-Id, so Gerrit will accept the commit as a new change.  After doing so, `git push --force-with-lease` to update your server-side copy of the topic branch, or delete the topic branch (e.g., with the `-f` option to `git review`).
